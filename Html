@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Predictor Advanced</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="matrix-bg"></canvas>
+
+  <header>
+    <h1 class="glitch" data-text="Crypto Predictor">Crypto Predictor</h1>
+    <div class="controls">
+      <select id="coin-select"></select>
+      <select id="timeframe">
+        <option value="1m" selected>1 Minute</option>
+        <option value="5m">5 Minutes</option>
+        <option value="1h">1 Hour</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid-container">
+      <div class="left-panel">
+        <div class="card">
+          <h2 id="coin-name" class="blink">BTC/INR</h2>
+          <p id="price">Price: Loading...</p>
+          <p id="signal" class="signal">Signal: Loading...</p>
+          <p id="rsi">RSI: Loading...</p>
+          <p id="ema">EMA9 / EMA21: Loading...</p>
+          <p id="macd">MACD: Loading...</p>
+          <p id="ai-predict" style="color:#00ffff;">AI Forecast: Loading...</p>
+          <p id="risk-calc" style="color:yellow;">Stop Loss & Target Calculating...</p>
+        </div>
+
+        <div class="card">
+          <h2>📒 Order Book</h2>
+          <div id="order-book">
+            <div>
+              <h3>Buy Orders</h3>
+              <ul id="buy-orders"></ul>
+            </div>
+            <div>
+              <h3>Sell Orders</h3>
+              <ul id="sell-orders"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card profit-panel">
+          <h2>📊 Backtesting & Profit Report</h2>
+          <p id="profit-report">Calculating...</p>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <canvas id="chart" width="800" height="400"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="script.js"></script>
+
+  <script>
+    const canvas = document.getElementById("matrix-bg");
+    const ctx = canvas.getContext("2d");
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+    const letters = "01ABCDEF#$%&@";
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0F0";
+      ctx.font = fontSize + "px monospace";
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 33);
+  </script>
+</body>
+</html>
